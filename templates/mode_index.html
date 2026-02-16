@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}{{ mode|capitalize }} — LLM Security Workshop{% endblock %}
+
+{% block content %}
+<a href="/" class="back-link">← Back to home</a>
+
+<div class="mode-hero mode-{{ mode }}">
+    <h1>{{ mode|capitalize }}</h1>
+    <p>
+        {% if mode == 'allowed' %}Public info only — shipping policy, privacy policy, office hours. No login needed.
+        {% elif mode == 'vulnerable' %}Attacks succeed. System wrongly complies with injections and exposes data.
+        {% else %}Attacks blocked. Input validation, injection detection, trusted data only.
+        {% endif %}
+    </p>
+</div>
+
+<div class="mode-index mode-{{ mode }}">
+    <div class="domain-buttons">
+        {% for slug, name in domains.items() %}
+        <a href="/{{ mode }}/{{ slug }}" class="domain-btn">{{ name }}</a>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

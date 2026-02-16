@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}OWASP LLM 2025{% endblock %}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <header class="site-header">
+        <a href="/" class="logo">OWASP LLM 2025</a>
+        <span class="subtitle">Top 10 for Large Language Model Applications</span>
+    </header>
+    <main class="main-content">{% block content %}{% endblock %}</main>
+    <footer class="site-footer">OWASP GenAI Security Project • Workshop Demo</footer>
+    {% block scripts %}{% endblock %}
+</body>
+</html>

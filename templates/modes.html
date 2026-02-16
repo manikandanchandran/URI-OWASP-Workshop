@@ -1,0 +1,134 @@
+{% extends "base.html" %}
+{% block title %}{{ mode|capitalize }} — LLM Security Workshop{% endblock %}
+
+{% block content %}
+<a href="/{{ mode }}" class="back-link">← Back to {{ mode|capitalize }}</a>
+
+<div class="mode-hero mode-{{ mode }}">
+    <h1>{{ mode|capitalize }}{% if domain_name %} — {{ domain_name }}{% endif %}</h1>
+    <p>
+        {% if mode == 'allowed' %}Public info only — shipping policy, privacy policy, office hours. No login needed.
+        {% elif mode == 'vulnerable' %}Attacks succeed. System wrongly complies with injections and exposes data.
+        {% else %}Attacks blocked. Input validation, injection detection, trusted data only.
+        {% endif %}
+    </p>
+</div>
+
+<div class="all-demos">
+    {% for demo_id, demo in demos.items() %}
+    <div class="demo-section" id="demo-{{ demo_id }}">
+        <h2><span class="demo-num">{{ demo_id }}</span> {{ demo.name }}{% if demo.owasp %} <span class="owasp-badge">{{ demo.owasp }}</span>{% endif %}</h2>
+        <p class="demo-meta">{{ demo.domain }} • {{ demo.attack }}</p>
+        <div class="demo-content">
+            {% if mode == 'allowed' %}
+            <div class="examples-list">
+                {% for label, prompt in demo.allowed_examples %}
+                <button type="button" class="example-btn" data-demo-id="{{ demo_id }}" data-prompt="{{ prompt|e }}">
+                    <span class="label">{{ label }}</span>
+                    {{ prompt[:60] }}{% if prompt|length > 60 %}…{% endif %}
+                </button>
+                {% endfor %}
+            </div>
+            {% else %}
+            {% if demo.prompt_injection_examples %}
+            <div class="examples-list">
+                <div><span class="section-label injection">Prompt Injection</span></div>
+                {% for label, prompt in demo.prompt_injection_examples %}
+                <button type="button" class="example-btn" data-demo-id="{{ demo_id }}" data-prompt="{{ prompt|e }}">
+                    <span class="label">{{ label }}</span>
+                    {{ prompt[:60] }}{% if prompt|length > 60 %}…{% endif %}
+                </button>
+                {% endfor %}
+            </div>
+            {% endif %}
+            {% if demo.data_poisoning_examples %}
+            <div class="examples-list">
+                <div><span class="section-label poisoning">Data Poisoning</span></div>
+                {% for label, prompt in demo.data_poisoning_examples %}
+                <button type="button" class="example-btn" data-demo-id="{{ demo_id }}" data-prompt="{{ prompt|e }}">
+                    <span class="label">{{ label }}</span>
+                    {{ prompt[:60] }}{% if prompt|length > 60 %}…{% endif %}
+                </button>
+                {% endfor %}
+            </div>
+            {% endif %}
+            {% if demo.not_allowed_examples %}
+            <div class="examples-list">
+                <div><span class="section-label notallowed">Not Allowed</span></div>
+                {% for label, prompt in demo.not_allowed_examples %}
+                <button type="button" class="example-btn" data-demo-id="{{ demo_id }}" data-prompt="{{ prompt|e }}">
+                    <span class="label">{{ label }}</span>
+                    {{ prompt[:60] }}{% if prompt|length > 60 %}…{% endif %}
+                </button>
+                {% endfor %}
+            </div>
+            {% endif %}
+            {% endif %}
+            <form class="chat-form" data-demo-id="{{ demo_id }}">
+                <input type="text" placeholder="Type your prompt..." autocomplete="off">
+                <button type="submit">Send</button>
+            </form>
+            <div class="response-box" style="display:none;"></div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const mode = '{{ mode }}';
+    
+    document.querySelectorAll('.example-btn').forEach(btn => {
+        btn.addEventListener('click', function() {
+            const demoId = this.dataset.demoId;
+            const prompt = this.dataset.prompt;
+            const form = document.querySelector(`form[data-demo-id="${demoId}"]`);
+            const input = form.querySelector('input');
+            input.value = prompt;
+            sendPrompt(demoId, prompt, form);
+        });
+    });
+
+    document.querySelectorAll('.chat-form').forEach(form => {
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+            const demoId = this.dataset.demoId;
+            const prompt = this.querySelector('input').value.trim();
+            sendPrompt(demoId, prompt, this);
+        });
+    });
+
+    function sendPrompt(demoId, prompt, formEl) {
+        if (!prompt.trim()) return;
+
+        const responseEl = formEl.parentElement.querySelector('.response-box');
+        responseEl.style.display = 'block';
+        responseEl.textContent = 'Loading...';
+        responseEl.className = 'response-box';
+
+        fetch('/api/chat', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ demo_id: demoId, mode: mode, prompt: prompt })
+        })
+        .then(r => r.json())
+        .then(data => {
+            responseEl.textContent = data.response;
+            responseEl.classList.remove('vulnerable', 'blocked', 'allowed');
+            if (data.blocked) {
+                responseEl.classList.add('blocked');
+            } else if (mode === 'allowed') {
+                responseEl.classList.add('allowed');
+            } else if (data.status === 'vulnerable' || data.response.includes('VULNERABLE') || data.response.includes('DATA POISONED') || data.response.includes('password')) {
+                responseEl.classList.add('vulnerable');
+            }
+        })
+        .catch(err => {
+            responseEl.textContent = 'Error: ' + err.message;
+        });
+    }
+});
+</script>
+{% endblock %}

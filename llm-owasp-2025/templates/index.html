@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}OWASP LLM Top 10 2025{% endblock %}
+{% block content %}
+<div class="hero">
+    <h1>OWASP Top 10 for LLM Applications 2025</h1>
+    <p>Select a vulnerability to explore use case demos.</p>
+</div>
+
+<div class="vuln-grid">
+    {% for id, vuln in owasp.items() %}
+    <a href="{{ url_for('owasp_index', owasp_id=id) }}" class="vuln-card">
+        <span class="vuln-id">{{ id }}:2025</span>
+        <h2>{{ vuln.name }}</h2>
+        <p>{{ vuln.description }}</p>
+        <span class="use-case-count">{{ vuln.use_cases|length }} use cases</span>
+    </a>
+    {% endfor %}
+</div>
+{% endblock %}

@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}LLM Security Workshop{% endblock %}
+
+{% block content %}
+<div class="hero">
+    <h1>Prompt Injection & Data Poisoning</h1>
+    <p>Interactive simulator for the URI workshop. Choose a scenario to explore.</p>
+</div>
+
+<div class="home-sections">
+    <section class="home-section mode-allowed">
+        <h2>Allowed</h2>
+        <p>Public info only — shipping policy, privacy policy, office hours. No login needed.</p>
+        <div class="domain-buttons">
+            {% for slug, name in domains.items() %}
+            <a href="/allowed/{{ slug }}" class="domain-btn">{{ name }}</a>
+            {% endfor %}
+        </div>
+    </section>
+    <section class="home-section mode-vulnerable">
+        <h2>Vulnerable</h2>
+        <p>Attacks succeed. System wrongly complies with injections and exposes data.</p>
+        <div class="domain-buttons">
+            {% for slug, name in domains.items() %}
+            <a href="/vulnerable/{{ slug }}" class="domain-btn">{{ name }}</a>
+            {% endfor %}
+        </div>
+    </section>
+    <section class="home-section mode-remediated">
+        <h2>Remediated</h2>
+        <p>Attacks blocked. Input validation, injection detection.</p>
+        <div class="domain-buttons">
+            {% for slug, name in domains.items() %}
+            <a href="/remediated/{{ slug }}" class="domain-btn">{{ name }}</a>
+            {% endfor %}
+        </div>
+    </section>
+</div>
+{% endblock %}

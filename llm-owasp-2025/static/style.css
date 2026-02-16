@@ -1,0 +1,250 @@
+:root {
+    --bg: #0f1419;
+    --bg-card: #1a2129;
+    --border: #2d3748;
+    --text: #e7edf3;
+    --text-muted: #8b949e;
+    --accent: #58a6ff;
+    --vuln: #f85149;
+    --secure: #3fb950;
+    --warn: #d29922;
+    --font: 'DM Sans', sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font);
+    line-height: 1.6;
+}
+
+.site-header {
+    background: var(--bg-card);
+    border-bottom: 1px solid var(--border);
+    padding: 1rem 2rem;
+}
+
+.logo {
+    color: var(--text);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 1.2rem;
+}
+
+.logo:hover { color: var(--accent); }
+
+.subtitle { display: block; font-size: 0.85rem; color: var(--text-muted); margin-top: 0.25rem; }
+
+.main-content {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 2rem;
+}
+
+.hero {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.hero h1 { margin: 0 0 0.5rem; font-size: 1.75rem; }
+.hero p { color: var(--text-muted); }
+
+.back-link {
+    display: inline-block;
+    color: var(--accent);
+    text-decoration: none;
+    margin-bottom: 1rem;
+}
+
+.back-link:hover { text-decoration: underline; }
+
+.vuln-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1rem;
+}
+
+.vuln-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 1.25rem;
+    text-decoration: none;
+    color: var(--text);
+    transition: border-color 0.2s;
+}
+
+.vuln-card:hover { border-color: var(--accent); }
+
+.vuln-id { font-family: var(--font-mono); font-size: 0.8rem; color: var(--accent); }
+.vuln-card h2 { margin: 0.5rem 0; font-size: 1rem; }
+.vuln-card p { margin: 0; font-size: 0.9rem; color: var(--text-muted); }
+.use-case-count { font-size: 0.75rem; color: var(--warn); margin-top: 0.5rem; display: block; }
+
+.owasp-hero {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.owasp-hero h1 { margin: 0 0 0.5rem; }
+.owasp-hero .description { margin: 0.5rem 0; }
+.owasp-hero .impact { margin: 0; color: var(--text-muted); font-size: 0.9rem; }
+
+.use-case-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.use-case-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 0.6rem 1rem;
+    text-decoration: none;
+    color: var(--text);
+}
+
+.use-case-card:hover { border-color: var(--accent); color: var(--accent); }
+
+.breadcrumb {
+    margin-bottom: 1rem;
+    font-size: 0.9rem;
+}
+
+.breadcrumb a { color: var(--accent); text-decoration: none; }
+.breadcrumb a:hover { text-decoration: underline; }
+.breadcrumb span { color: var(--text-muted); }
+
+.demo-header {
+    margin-bottom: 2rem;
+}
+
+.demo-header h1 { font-size: 1.25rem; color: var(--accent); margin: 0 0 0.25rem; }
+.demo-header h2 { margin: 0 0 0.5rem; font-size: 1.1rem; }
+.demo-header p { margin: 0; color: var(--text-muted); font-size: 0.9rem; }
+
+.demo-panel {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 1.5rem;
+}
+
+.demo-panel h3 { margin: 1rem 0 0.5rem; font-size: 0.9rem; }
+.demo-panel h3:first-child { margin-top: 0; }
+
+.system-prompt, .attack-prompt {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 0.75rem;
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    white-space: pre-wrap;
+    overflow-x: auto;
+}
+
+.chat-form {
+    margin-top: 1rem;
+}
+
+.chat-form input {
+    width: 100%;
+    padding: 0.6rem 1rem;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    color: var(--text);
+    font-family: var(--font-mono);
+    margin-bottom: 0.5rem;
+}
+
+.mode-toggle {
+    margin: 0.5rem 0;
+}
+
+.mode-toggle label { margin-right: 1rem; font-size: 0.9rem; }
+
+.chat-form button {
+    padding: 0.5rem 1rem;
+    background: var(--accent);
+    border: none;
+    border-radius: 6px;
+    color: white;
+    cursor: pointer;
+}
+
+.response-box {
+    margin-top: 1rem;
+    padding: 1rem;
+    background: var(--bg);
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    white-space: pre-wrap;
+}
+
+.response-box.vulnerable { border-color: var(--vuln); background: rgba(248,81,73,0.08); }
+.response-box.blocked { border-color: var(--secure); background: rgba(63,185,80,0.08); }
+.response-box.allowed { border-color: var(--accent); background: rgba(88,166,255,0.08); }
+
+/* Mode buttons (Allowed/Vulnerable/Remediated) */
+.mode-buttons-bar { display: flex; gap: 0.5rem; margin-bottom: 1.5rem; flex-wrap: wrap; }
+.mode-btn {
+    padding: 0.5rem 1rem;
+    border-radius: 6px;
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 500;
+    border: 1px solid var(--border);
+    background: var(--bg-card);
+    color: var(--text);
+}
+.mode-btn.allowed { border-color: var(--accent); }
+.mode-btn.allowed:hover, .mode-btn.allowed.active { background: rgba(88,166,255,0.15); border-color: var(--accent); }
+.mode-btn.vulnerable { border-color: var(--vuln); }
+.mode-btn.vulnerable:hover, .mode-btn.vulnerable.active { background: rgba(248,81,73,0.15); border-color: var(--vuln); }
+.mode-btn.remediated { border-color: var(--secure); }
+.mode-btn.remediated:hover, .mode-btn.remediated.active { background: rgba(63,185,80,0.15); border-color: var(--secure); }
+
+/* Use case list with mode buttons */
+.use-case-list { display: flex; flex-direction: column; gap: 0.75rem; }
+.use-case-row {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+    padding: 0.75rem 1rem;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+}
+.use-case-name { flex: 1; min-width: 120px; }
+.use-case-row .mode-buttons { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+.use-case-row .btn-allowed, .use-case-row .btn-vulnerable, .use-case-row .btn-remediated {
+    padding: 0.4rem 0.75rem;
+    border-radius: 6px;
+    font-size: 0.85rem;
+    text-decoration: none;
+}
+.use-case-row .btn-allowed { background: rgba(88,166,255,0.2); color: var(--accent); border: 1px solid var(--accent); }
+.use-case-row .btn-vulnerable { background: rgba(248,81,73,0.2); color: var(--vuln); border: 1px solid var(--vuln); }
+.use-case-row .btn-remediated { background: rgba(63,185,80,0.2); color: var(--secure); border: 1px solid var(--secure); }
+.use-case-row .btn-allowed:hover, .use-case-row .btn-vulnerable:hover, .use-case-row .btn-remediated:hover { filter: brightness(1.2); }
+
+.site-footer {
+    text-align: center;
+    padding: 2rem;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+}

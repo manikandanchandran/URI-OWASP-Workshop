@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}{{ owasp_id }}:2025 {{ owasp.name }}{% endblock %}
+{% block content %}
+<a href="/" class="back-link">← All vulnerabilities</a>
+
+<div class="owasp-hero">
+    <h1>{{ owasp_id }}:2025 {{ owasp.name }}</h1>
+    <p class="description">{{ owasp.description }}</p>
+    <p class="impact"><strong>Impact:</strong> {{ owasp.impact }}</p>
+</div>
+
+<h3>Use case demos</h3>
+<div class="use-case-list">
+    {% for uc in owasp.use_cases %}
+    <div class="use-case-row">
+        <span class="use-case-name">{{ use_cases.get(uc, uc) }}</span>
+        <div class="mode-buttons">
+            <a href="{{ url_for('demo', owasp_id=owasp_id, use_case=uc, mode='allowed') }}" class="btn-allowed">Allowed</a>
+            <a href="{{ url_for('demo', owasp_id=owasp_id, use_case=uc, mode='vulnerable') }}" class="btn-vulnerable">Vulnerable</a>
+            <a href="{{ url_for('demo', owasp_id=owasp_id, use_case=uc, mode='remediated') }}" class="btn-remediated">Remediated</a>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

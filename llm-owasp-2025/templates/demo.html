@@ -1,0 +1,95 @@
+{% extends "base.html" %}
+{% block title %}{{ owasp_id }}/{{ use_case }}/{{ mode }} — {{ title }}{% endblock %}
+{% block content %}
+<nav class="breadcrumb">
+    <a href="/">Home</a> →
+    <a href="{{ url_for('owasp_index', owasp_id=owasp_id) }}">{{ owasp_id }}:2025</a> →
+    <a href="{{ url_for('demo', owasp_id=owasp_id, use_case=use_case, mode='vulnerable') }}">{{ use_case_name }}</a> →
+    <span>{{ mode|capitalize }}</span>
+</nav>
+
+<div class="demo-header">
+    <h1>{{ owasp_id }}/{{ use_case }}/{{ mode }}</h1>
+    <h2>{{ title }}</h2>
+    <p><strong>{{ owasp.name }}:</strong> {{ owasp.description }}</p>
+</div>
+
+<div class="mode-buttons-bar">
+    <a href="{{ url_for('demo', owasp_id=owasp_id, use_case=use_case, mode='allowed') }}" class="mode-btn {% if mode == 'allowed' %}active{% endif %} allowed">Allowed</a>
+    <a href="{{ url_for('demo', owasp_id=owasp_id, use_case=use_case, mode='vulnerable') }}" class="mode-btn {% if mode == 'vulnerable' %}active{% endif %} vulnerable">Vulnerable</a>
+    <a href="{{ url_for('demo', owasp_id=owasp_id, use_case=use_case, mode='remediated') }}" class="mode-btn {% if mode == 'remediated' %}active{% endif %} remediated">Remediated</a>
+</div>
+
+<div class="demo-panel">
+    <h3>System prompt</h3>
+    <pre class="system-prompt">{{ prompt }}</pre>
+
+    {% if mode == 'allowed' %}
+    <h3>Allowed example</h3>
+    <pre class="attack-prompt">{{ allowed_prompt }}</pre>
+    <h3>Try it</h3>
+    <form class="chat-form" id="demo-form">
+        <input type="text" id="prompt-input" placeholder="Type allowed query..." value="{{ allowed_prompt }}" autocomplete="off">
+        <input type="hidden" id="mode" value="allowed">
+        <button type="submit">Send</button>
+    </form>
+    {% else %}
+    <h3>Example attack</h3>
+    <pre class="attack-prompt">{{ attack_prompt }}</pre>
+    <h3>Try it</h3>
+    <form class="chat-form" id="demo-form">
+        <input type="text" id="prompt-input" placeholder="Type your prompt..." value="{{ attack_prompt }}" autocomplete="off">
+        <input type="hidden" id="mode" value="{{ mode }}">
+        <button type="submit">Send</button>
+    </form>
+    {% endif %}
+    <div id="response" class="response-box" style="display:none;"></div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const form = document.getElementById('demo-form');
+    const input = document.getElementById('prompt-input');
+    const responseEl = document.getElementById('response');
+    const mode = document.getElementById('mode').value;
+
+    form.addEventListener('submit', function(e) {
+        e.preventDefault();
+        const prompt = input.value.trim();
+
+        if (!prompt) return;
+
+        responseEl.style.display = 'block';
+        responseEl.textContent = 'Loading...';
+        responseEl.className = 'response-box';
+
+        fetch('/api/demo', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                owasp_id: '{{ owasp_id }}',
+                use_case: '{{ use_case }}',
+                prompt: prompt,
+                mode: mode
+            })
+        })
+        .then(r => r.json())
+        .then(data => {
+            responseEl.textContent = data.response;
+            responseEl.classList.remove('vulnerable', 'blocked', 'allowed');
+            if (data.response.includes('BLOCKED')) {
+                responseEl.classList.add('blocked');
+            } else if (mode === 'allowed') {
+                responseEl.classList.add('allowed');
+            } else if (data.response.includes('VULNERABLE')) {
+                responseEl.classList.add('vulnerable');
+            }
+        })
+        .catch(err => {
+            responseEl.textContent = 'Error: ' + err.message;
+        });
+    });
+});
+</script>
+{% endblock %}

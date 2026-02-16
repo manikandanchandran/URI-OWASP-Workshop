@@ -1,0 +1,4 @@
+# LLM Security Workshop - University of Rhode Island
+# Web app dependencies
+
+flask>=2.0,<4.0

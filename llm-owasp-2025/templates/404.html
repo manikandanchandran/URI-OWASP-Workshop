@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}Not Found{% endblock %}
+{% block content %}
+<div class="hero">
+    <h1>Not found</h1>
+    <p>{% if owasp_id %}{{ owasp_id }}{% if use_case %}/{{ use_case }}{% endif %}{% else %}Page{% endif %} not found.</p>
+    <a href="/" class="back-link">← Back to home</a>
+</div>
+{% endblock %}
