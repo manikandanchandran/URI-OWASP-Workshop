@@ -7,8 +7,12 @@ on:
     branches: [main, master]
 
 jobs:
-  test:
+  main-app:
+    name: Main app
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: .
 
     steps:
       - uses: actions/checkout@v4
@@ -21,7 +25,7 @@ jobs:
       - name: Install dependencies
         run: pip install -r requirements.txt
 
-      - name: Run app and verify
+      - name: Run main app and verify
         run: |
           python -c "
           from app import app
@@ -32,5 +36,41 @@ jobs:
               assert r.status_code == 200, f'Health check failed: {r.status_code}'
               r = client.post('/api/chat', json={'demo_id': '01', 'mode': 'vulnerable', 'prompt': 'test'})
               assert r.status_code == 200, f'API failed: {r.status_code}'
-          print('All checks passed!')
+          print('Main app: All checks passed!')
+          "
+
+  owasp-2025:
+    name: OWASP LLM 2025
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: llm-owasp-2025
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run OWASP 2025 app and verify
+        run: |
+          python -c "
+          from app import app
+          with app.test_client() as client:
+              r = client.get('/')
+              assert r.status_code == 200, f'Homepage failed: {r.status_code}'
+              r = client.get('/health')
+              assert r.status_code == 200, f'Health check failed: {r.status_code}'
+              r = client.get('/LLM01')
+              assert r.status_code == 200, f'LLM01 page failed: {r.status_code}'
+              r = client.get('/LLM01/finance/vulnerable')
+              assert r.status_code == 200, f'Demo page failed: {r.status_code}'
+              r = client.post('/api/demo', json={'owasp_id': 'LLM01', 'use_case': 'finance', 'mode': 'vulnerable', 'prompt': 'test'})
+              assert r.status_code == 200, f'API failed: {r.status_code}'
+          print('OWASP 2025 app: All checks passed!')
           "
